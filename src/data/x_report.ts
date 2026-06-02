@@ -574,7 +574,7 @@ export class ProtocolXReport
         if ((moduleMask & ProtocolXSimSubscriberId.mask) === ProtocolXSimSubscriberId.mask)
         {
             report.simSubscriberId = new ProtocolXSimSubscriberId(
-                reader.ReadBytes(7)
+                BigInt(`0x${reader.ReadBytes(7).toString('hex')}`).toString()
             )
         }
 
