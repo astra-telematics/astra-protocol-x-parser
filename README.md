@@ -64,6 +64,8 @@ If you are using the setting $MODE,4 on your device, the device will not send a 
 
 In this case, the IMEI will be available in the ProtocolXPacket object under the mode4Imei property.
 
+Some of the report fields are `BigInt` so parsed reports and packets cannot be serialised directly with `JSON.stringify()` and will throw the error `TypeError: Do not know how to serialize a BigInt`
+
 ### Basic example
 
 ```js
@@ -82,6 +84,10 @@ let server = net.createServer((c) => {
     });
 
     c.on('data', (data) => {
+        /* 
+            WARNING: This example assumes a full packet will be received per event. 
+            A production server will need to handle potential fragmentation of packets into multiple events.
+        */
         console.log(data.length+' bytes rxd');
 
         try
