@@ -168,17 +168,18 @@ export class ProtocolXReport
         report.rawStatusFlags = report.statusFlags;
 
         report.status = new ProtocolXReportStatus();
-        report.status.ignitionState = (report.statusFlags! & 0x1) === 1;
+        report.status.ignitionState = (report.statusFlags! & 0x1) !== 0;
         report.status.businessMode = (report.statusFlags! & 0x2) === 0;
         report.status.gpsValid = (report.statusFlags! & 0x4) === 0;
-        report.status.networkRoaming = (report.statusFlags! & 0x8) === 1;
-        report.status.reportsToFollow = (report.statusFlags! & 0x10) === 1;
-        report.status.storedReport = (report.statusFlags! & 0x20) === 1;
-        report.status.immobilised = (report.statusFlags! & 0x40) === 1;
-        report.status.rs232ExternalDeviceReadError = (report.statusFlags! & 0x80) === 1;
-        report.status.gpsJammerDetected = (report.statusFlags! & 0x100) === 1;
+        report.status.networkRoaming = (report.statusFlags! & 0x8) !== 0;
+        report.status.reportsToFollow = (report.statusFlags! & 0x10) !== 0;
+        report.status.storedReport = (report.statusFlags! & 0x20) !== 0;
+        report.status.immobilised = (report.statusFlags! & 0x40) !== 0;
+        report.status.rs232ExternalDeviceReadError = (report.statusFlags! & 0x80) !== 0;
+        report.status.gpsJammerDetected = (report.statusFlags! & 0x100) !== 0;
         report.status.luggageCompartmentUnlocked = (report.statusFlags! & 0x200) === 0;
-        report.status.backupBatteryCharging = (report.statusFlags! & 0x400) === 1;
+        report.status.backupBatteryCharging = (report.statusFlags! & 0x400) !== 0;
+        report.status.despatchMode = (report.statusFlags! & 0x800) !== 0;
 
         // DEVICE POWER
         if ((moduleMask & ProtocolXDevicePower.mask) === ProtocolXDevicePower.mask)

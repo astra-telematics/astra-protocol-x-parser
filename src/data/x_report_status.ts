@@ -11,4 +11,6 @@ export class ProtocolXReportStatus
     public gpsJammerDetected?: boolean;
     public luggageCompartmentUnlocked?: boolean;
     public backupBatteryCharging?: boolean;
+    /** set only on the report entering despatch mode (sent with the ENTERING_SLEEP_MODE reason) */
+    public despatchMode?: boolean;
 }
